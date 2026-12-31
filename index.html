@@ -30,10 +30,11 @@
       color: #a1a1aa;
       text-decoration: none;
       font-size: 13px;
-      margin-right: 14px;
+      margin-right: 16px;
       border-bottom: 1px solid #3f3f46;
+      padding-bottom: 2px;
     }
-    .links a:hover { color: #fff; }
+    .links a:hover { color: #fff; border-color: #fff; }
     .search {
       width: 100%;
       padding: 12px 16px;
@@ -102,8 +103,8 @@
       <h1>🌑 MoonShell</h1>
       <div class="sub">I love Geoint and the moon — архив мануалов</div>
       <div class="links">
-        <a href="https://t.me" target="_blank">Telegram</a>
-        <a href="https://guns.lol" target="_blank">guns.lol</a>
+        <a href="https://t.me/Spizdil_lunu" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://guns.lol/spizdil_lunu" target="_blank" rel="noopener">guns.lol</a>
       </div>
     </header>
 
@@ -115,13 +116,14 @@
     const USER = "Spizdil-lunu";
     const REPO = "MoonShell";
     const FOLDER = "manuals";
+    const HOST = [97,112,105,46,103,105,116,104,117,98,46,99,111,109].map(c => String.fromCharCode(c)).join("");
     let files = [];
 
     async function loadFiles() {
       const list = document.getElementById("list");
       try {
-        const res = await fetch(`https://github.com{USER}/${REPO}/contents/${FOLDER}`);
-        if (!res.ok) throw new Error("Папка пуста или не создана");
+        const res = await fetch(`https://${HOST}/repos/${USER}/${REPO}/contents/${FOLDER}`);
+        if (!res.ok) throw new Error("Папка пуста");
         const data = await res.json();
         files = data.filter(item => item.type === "file" && item.name !== ".gitkeep");
         render();
@@ -166,7 +168,7 @@
             </div>
             <div class="btns">
               ${isText ? `<button onclick="toggleRead(${i}, '${f.download_url}')">Читать</button>` : ""}
-              <a class="btn" href="${f.download_url}" download="${f.name}" target="_blank">Скачать (${ext})</a>
+              <a class="btn" href="${f.download_url}" download="${f.name}" target="_blank">Скачать (.${ext})</a>
             </div>
             <div class="content" id="text-${i}"></div>
           </div>
