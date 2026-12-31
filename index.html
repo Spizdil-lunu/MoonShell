@@ -59,16 +59,17 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+      margin-bottom: 12px;
     }
-    .card h2 { font-size: 18px; color: #f4f4f5; }
+    .card h2 { font-size: 17px; color: #f4f4f5; word-break: break-word; }
     .tag {
       font-size: 12px;
       background: #1f222e;
       color: #a1a1aa;
       padding: 3px 9px;
       border-radius: 6px;
+      text-transform: uppercase;
     }
-    .desc { color: #a1a1aa; font-size: 14px; margin: 10px 0 14px; line-height: 1.5; }
     .btns { display: flex; gap: 10px; flex-wrap: wrap; }
     button, .btn {
       background: #1e2029;
@@ -79,6 +80,7 @@
       font-size: 13px;
       cursor: pointer;
       text-decoration: none;
+      display: inline-block;
     }
     button:hover, .btn:hover { background: #2e313d; }
     .content {
@@ -91,6 +93,7 @@
       line-height: 1.6;
       color: #d4d4d8;
     }
+    .status { color: #71717a; text-align: center; padding: 20px; font-size: 14px; }
   </style>
 </head>
 <body>
@@ -104,58 +107,74 @@
       </div>
     </header>
 
-    <input type="text" class="search" id="search" placeholder="Поиск по мануалам..." oninput="render()">
-    <div id="list"></div>
+    <input type="text" class="search" id="search" placeholder="Поиск по названию файла..." oninput="render()">
+    <div id="list"><div class="status">Загрузка мануалов...</div></div>
   </div>
 
   <script>
-    // СЮДА ДОБАВЛЯЙ НОВЫЕ МАНУАЛЫ:
-    const manuals = [
-      {
-        title: "Пример мануала #1 — Базовая анонимность",
-        tag: "DEF / Privacy",
-        desc: "Краткое описание того, что находится внутри этого мануала.",
-        text: "Шаг 1. Никому не сообщай личные данные.\nШаг 2. Используй облачный пароль и 2FA.\nШаг 3. Скрывай номер телефона в настройках."
-      }
-    ];
+    const USER = "Spizdil-lunu";
+    const REPO = "MoonShell";
+    const FOLDER = "manuals";
+    let files = [];
 
-    function downloadTxt(index) {
-      const m = manuals[index];
-      const blob = new Blob([m.title + "\n\n" + m.text], { type: "text/plain;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = m.title + ".txt";
-      a.click();
+    async function loadFiles() {
+      const list = document.getElementById("list");
+      try {
+        const res = await fetch(`https://github.com{USER}/${REPO}/contents/${FOLDER}`);
+        if (!res.ok) throw new Error("Папка пуста или не создана");
+        const data = await res.json();
+        files = data.filter(item => item.type === "file" && item.name !== ".gitkeep");
+        render();
+      } catch (e) {
+        list.innerHTML = `<div class="status">В папке <b>${FOLDER}/</b> пока нет мануалов.</div>`;
+      }
     }
 
-    function toggle(index) {
+    async function toggleRead(index, url) {
       const el = document.getElementById("text-" + index);
-      el.style.display = el.style.display === "block" ? "none" : "block";
+      if (el.style.display === "block") {
+        el.style.display = "none";
+        return;
+      }
+      el.style.display = "block";
+      if (!el.dataset.loaded) {
+        el.textContent = "Загрузка текста...";
+        const res = await fetch(url);
+        el.textContent = await res.text();
+        el.dataset.loaded = "1";
+      }
     }
 
     function render() {
       const q = document.getElementById("search").value.toLowerCase();
       const list = document.getElementById("list");
       list.innerHTML = "";
-      manuals.forEach((m, i) => {
-        if (!m.title.toLowerCase().includes(q) && !m.desc.toLowerCase().includes(q)) return;
+      const filtered = files.filter(f => f.name.toLowerCase().includes(q));
+      if (!filtered.length) {
+        list.innerHTML = `<div class="status">Ничего не найдено.</div>`;
+        return;
+      }
+      filtered.forEach((f, i) => {
+        const ext = f.name.includes(".") ? f.name.split(".").pop() : "file";
+        const cleanName = f.name.replace(/\.[^/.]+$/, "");
+        const isText = ["txt", "md"].includes(ext.toLowerCase());
         list.innerHTML += `
           <div class="card">
             <div class="card-top">
-              <h2>${m.title}</h2>
-              <span class="tag">${m.tag}</span>
+              <h2>${cleanName}</h2>
+              <span class="tag">.${ext}</span>
             </div>
-            <div class="desc">${m.desc}</div>
             <div class="btns">
-              <button onclick="toggle(${i})">Читать</button>
-              <button onclick="downloadTxt(${i})">Скачать (.txt)</button>
+              ${isText ? `<button onclick="toggleRead(${i}, '${f.download_url}')">Читать</button>` : ""}
+              <a class="btn" href="${f.download_url}" download="${f.name}" target="_blank">Скачать (${ext})</a>
             </div>
-            <div class="content" id="text-${i}">${m.text}</div>
+            <div class="content" id="text-${i}"></div>
           </div>
         `;
       });
     }
-    render();
+
+    loadFiles();
   </script>
 </body>
 </html>
