@@ -12,7 +12,7 @@
 ---
 
 ### 🔗 Ссылки
-* 🌐 **Сайт с мануалами:** `https://github.io`
+* 🌐 **Сайт с мануалами:** `https://spizdil-lunu.github.io/MoonShell/`
 * ✈️ **Telegram:** [@Spizdil_lunu](https://t.me)
 * 🪪 **Bio:** [guns.lol/spizdil_lunu](https://guns.lol)
 
