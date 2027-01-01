@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoonShell — архив мануалов</title>
+    <meta name="description" content="I love Geoint and the moon — архив мануалов">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --glass-bg: rgba(18, 22, 40, 0.55);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --text-primary: #eef0f6;
+            --text-secondary: #a8b0c8;
+            --accent: #7c8cff;
+            --accent-2: #a78bfa;
+            --success: #34d399;
+            --radius: 16px;
+        }
+
+        html, body { min-height: 100%; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: var(--text-primary);
+            background: #06070d;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url("assets/bg.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -2;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 7, 15, 0.68);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 32px 16px 64px;
+        }
+
+        header.glass {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 22px 24px;
+            border-radius: var(--radius);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            width: 68px;
+            height: 68px;
+            border-radius: 16px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 0 24px rgba(124, 140, 255, 0.25);
+            background: #0b0e18;
+        }
+
+        .header-text { flex: 1 1 240px; min-width: 0; }
+
+        .site-title {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(90deg, #eef0f6 0%, #a78bfa 60%, #7c8cff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.15;
+        }
+
+        .site-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .header-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            background: rgba(124, 140, 255, 0.12);
+            border: 1px solid rgba(124, 140, 255, 0.3);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.2s, transform 0.15s, border-color 0.2s;
+        }
+
+        .header-link:hover {
+            background: rgba(124, 140, 255, 0.25);
+            border-color: rgba(124, 140, 255, 0.6);
+            transform: translateY(-1px);
+        }
+
+        .header-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+        .search-wrap { position: relative; margin-bottom: 22px; }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 18px 15px 48px;
+            border-radius: var(--radius);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            color: var(--text-primary);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-input::placeholder { color: var(--text-secondary); }
+
+        .search-input:focus {
+            border-color: rgba(124, 140, 255, 0.65);
+            box-shadow: 0 0 0 3px rgba(124, 140, 255, 0.18);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            color: var(--text-secondary);
+            pointer-events: none;
+        }
+
+        .manuals-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            padding: 18px 20px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 255, 255, 0.22);
+            background: rgba(24, 28, 50, 0.6);
+        }
+
+        .card-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .card-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            word-break: break-word;
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .ext-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            background: rgba(167, 139, 250, 0.16);
+            border: 1px solid rgba(167, 139, 250, 0.35);
+            color: #c4b5fd;
+            flex-shrink: 0;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-primary);
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s, border-color 0.2s, transform 0.12s, color 0.2s;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.28);
+            transform: translateY(-1px);
+        }
+
+        .btn:active { transform: translateY(0); }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+        .btn-accent {
+            background: rgba(124, 140, 255, 0.16);
+            border-color: rgba(124, 140, 255, 0.4);
+        }
+
+        .btn-accent:hover {
+            background: rgba(124, 140, 255, 0.28);
+            border-color: rgba(124, 140, 255, 0.65);
+        }
+
+        .btn-success {
+            color: var(--success);
+            border-color: rgba(52, 211, 153, 0.5);
+            background: rgba(52, 211, 153, 0.12);
+        }
+
+        .reader {
+            margin-top: 14px;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 14px;
+            display: none;
+        }
+
+        .reader.open {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reader-content {
+            max-height: 420px;
+            overflow: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+            font-size: 0.86rem;
+            line-height: 1.55;
+            color: #d7dcf0;
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+
+        .reader-content::-webkit-scrollbar { width: 8px; }
+
+        .reader-content::-webkit-scrollbar-thumb {
+            background: rgba(124, 140, 255, 0.4);
+            border-radius: 4px;
+        }
+
+        .reader-loading,
+        .reader-error {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            font-style: italic;
+        }
+
+        .reader-error { color: #f87171; }
+
+        .status-box {
+            text-align: center;
+            padding: 36px 20px;
+            color: var(--text-secondary);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .status-box.error {
+            color: #fca5a5;
+            border-color: rgba(248, 113, 113, 0.35);
+        }
+
+        .status-box code {
+            background: rgba(0,0,0,0.35);
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-size: 0.86em;
+        }
+
+        .status-actions {
+            margin-top: 16px;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 26px;
+            height: 26px;
+            border: 3px solid rgba(124, 140, 255, 0.25);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 12px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+        }
+
+        footer a { color: var(--accent); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 600px) {
+            .container { padding: 20px 12px 48px; }
+            header.glass { padding: 18px 16px; gap: 14px; }
+            .logo { width: 54px; height: 54px; border-radius: 13px; }
+            .site-title { font-size: 1.5rem; }
+            .site-subtitle { font-size: 0.86rem; }
+            .card { padding: 15px 15px; }
+            .card-title { font-size: 1rem; }
+            .btn { padding: 7px 12px; font-size: 0.82rem; }
+            .header-link { padding: 8px 13px; font-size: 0.84rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="glass">
+            <img src="assets/logo.png" alt="MoonShell logo" class="logo" onerror="this.style.display='none'">
+            <div class="header-text">
+                <h1 class="site-title">MoonShell</h1>
+                <p class="site-subtitle">I love Geoint and the moon — архив мануалов</p>
+                <div class="header-links">
+                    <a class="header-link" href="https://t.me/Spizdil_lunu" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M21.94 4.27a1.5 1.5 0 0 0-1.56-.22L2.7 11.3a1.5 1.5 0 0 0 .1 2.8l4.4 1.5 1.65 5.3a1.5 1.5 0 0 0 2.55.6l2.4-2.35 4.5 3.3a1.5 1.5 0 0 0 2.37-.9l3-15.2a1.5 1.5 0 0 0-.73-1.58ZM9.4 14.6l-.55 3.9-1.2-3.9 9.9-6.3-8.15 6.3Z"/>
+                        </svg>
+                        Telegram
+                    </a>
+                    <a class="header-link" href="https://guns.lol/spizdil_lunu" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                        </svg>
+                        bio
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="text" id="searchInput" class="search-input" placeholder="Поиск по названию мануала…" autocomplete="off" aria-label="Поиск по названию мануала">
+        </div>
+
+        <main id="manualsList" class="manuals-list" aria-live="polite">
+            <div class="status-box" id="statusBox">
+                <div class="spinner"></div>
+                <div>Загрузка списка мануалов…</div>
+            </div>
+        </main>
+
+        <footer>
+            MoonShell · архив мануалов · <a href="https://github.com/Spizdil-lunu/MoonShell" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </footer>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // ===== Конфигурация =====
+            var GITHUB_USER = "Spizdil-lunu";
+            var GITHUB_REPO = "MoonShell";
+            var MANUALS_FOLDER = "manuals";
+            var API_URL = "https://api.github.com/repos/" + GITHUB_USER + "/" + GITHUB_REPO + "/contents/" + MANUALS_FOLDER;
+
+            var TEXT_EXTENSIONS = ["txt", "md"];
+
+            // ===== DOM =====
+            var listEl = document.getElementById("manualsList");
+            var searchInput = document.getElementById("searchInput");
+
+            // ===== Состояние =====
+            var allManuals = [];
+            var currentQuery = "";
+
+            // ===== Утилиты =====
+            function getExtension(filename) {
+                var idx = filename.lastIndexOf(".");
+                if (idx <= 0 || idx === filename.length - 1) return "";
+                return filename.slice(idx + 1).toLowerCase();
+            }
+
+            function stripExtension(filename) {
+                var idx = filename.lastIndexOf(".");
+                if (idx <= 0) return filename;
+                return filename.slice(0, idx);
+            }
+
+            function isTextFile(ext) {
+                return TEXT_EXTENSIONS.indexOf(ext) !== -1;
+            }
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            // ===== Загрузка списка файлов =====
+            function loadManuals() {
+                listEl.innerHTML =
+                    '<div class="status-box" id="statusBox">' +
+                        '<div class="spinner"></div>' +
+                        '<div>Загрузка списка мануалов…</div>' +
+                    "</div>";
+
+                fetch(API_URL, {
+                    headers: { "Accept": "application/vnd.github+json" }
+                })
+                    .then(function (response) {
+                        if (!response.ok) {
+                            // Пытаемся прочитать тело ответа для диагностики
+                            return response.text().then(function (body) {
+                                var msg = "GitHub API вернул статус " + response.status;
+                                if (response.status === 403) {
+                                    msg += " (возможно, исчерпан лимит 60 запросов/час без токена)";
+                                } else if (response.status === 404) {
+                                    msg += " (папка не найдена — проверьте имя репозитория и папки)";
+                                }
+                                try {
+                                    var parsed = JSON.parse(body);
+                                    if (parsed && parsed.message) {
+                                        msg += ": " + parsed.message;
+                                    }
+                                } catch (e) { /* тело не JSON */ }
+                                throw new Error(msg);
+                            });
+                        }
+                        return response.json();
+                    })
+                    .then(function (data) {
+                        if (!Array.isArray(data)) {
+                            throw new Error("Неожиданный формат ответа API (ожидался массив)");
+                        }
+
+                        var files = data.filter(function (item) {
+                            if (!item || item.type !== "file") return false;
+                            if (!item.name) return false;
+                            if (item.name === ".gitkeep") return false;
+                            if (item.name.charAt(0) === ".") return false;
+                            return true;
+                        });
+
+                        allManuals = files.map(function (item) {
+                            var ext = getExtension(item.name);
+                            return {
+                                name: item.name,
+                                title: stripExtension(item.name),
+                                ext: ext,
+                                downloadUrl: item.download_url || "",
+                                isText: isTextFile(ext)
+                            };
+                        });
+
+                        allManuals.sort(function (a, b) {
+                            return a.title.localeCompare(b.title, "ru", { sensitivity: "base" });
+                        });
+
+                        renderList();
+                    })
+                    .catch(function (err) {
+                        console.error("Ошибка загрузки мануалов:", err);
+                        showLoadError(err.message || "Неизвестная ошибка");
+                    });
+            }
+
+            function showLoadError(message) {
+                listEl.innerHTML =
+                    '<div class="status-box error">' +
+                        "<div>Не удалось загрузить список мануалов.</div>" +
+                        '<div style="margin-top:8px;font-size:0.8rem;opacity:0.85;">' +
+                            escapeHtml(message) +
+                        "</div>" +
+                        '<div class="status-actions">' +
+                            '<button type="button" class="btn btn-accent" id="retryBtn">Повторить</button>' +
+                        "</div>" +
+                    "</div>";
+
+                var retry = document.getElementById("retryBtn");
+                if (retry) {
+                    retry.addEventListener("click", loadManuals);
+                }
+            }
+
+            // ===== Отрисовка =====
+            function renderList() {
+                var query = currentQuery.trim().toLowerCase();
+
+                var filtered = allManuals.filter(function (m) {
+                    if (!query) return true;
+                    return m.title.toLowerCase().indexOf(query) !== -1;
+                });
+
+                if (allManuals.length === 0) {
+                    listEl.innerHTML =
+                        '<div class="status-box">В папке <code>manuals/</code> пока нет файлов.</div>';
+                    return;
+                }
+
+                if (filtered.length === 0) {
+                    listEl.innerHTML =
+                        '<div class="status-box">Ничего не найдено по запросу «' +
+                        escapeHtml(currentQuery) + "».</div>";
+                    return;
+                }
+
+                var html = "";
+                filtered.forEach(function (m, i) {
+                    var uid = "manual-" + i + "-" + Math.random().toString(36).slice(2, 8);
+                    html += buildCard(m, uid);
+                });
+
+                listEl.innerHTML = html;
+                bindCardEvents();
+            }
+
+            function buildCard(manual, uid) {
+                var title = escapeHtml(manual.title);
+                var ext = manual.ext ? '<span class="ext-tag">' + escapeHtml(manual.ext) + "</span>" : "";
+
+                var actions = "";
+
+                if (manual.isText) {
+                    actions +=
+                        '<button type="button" class="btn btn-accent js-read" data-uid="' + uid + '" data-url="' + escapeHtml(manual.downloadUrl) + '">' +
+                            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                                '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>' +
+                                '<path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>' +
+                            "</svg>" +
+                            '<span class="btn-label">Читать</span>' +
+                        "</button>";
+
+                    actions +=
+                        '<button type="button" class="btn js-copy" data-uid="' + uid + '" data-url="' + escapeHtml(manual.downloadUrl) + '">' +
+                            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                                '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>' +
+                                '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>' +
+                            "</svg>" +
+                            '<span class="btn-label">Скопировать</span>' +
+                        "</button>";
+                }
+
+                var downloadBtn = manual.downloadUrl
+                    ? '<a class="btn" href="' + escapeHtml(manual.downloadUrl) + '" download="' + escapeHtml(manual.name) + '" target="_blank" rel="noopener noreferrer">' +
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                            '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>' +
+                            '<polyline points="7 10 12 15 17 10"/>' +
+                            '<line x1="12" y1="15" x2="12" y2="3"/>' +
+                        "</svg>" +
+                        '<span class="btn-label">Скачать</span>' +
+                      "</a>"
+                    : '<button type="button" class="btn" disabled>Нет ссылки</button>';
+
+                actions += downloadBtn;
+
+                return (
+                    '<article class="card" data-card="' + uid + '">' +
+                        '<div class="card-head">' +
+                            '<div class="card-title">' + title + "</div>" +
+                            ext +
+                        "</div>" +
+                        '<div class="card-actions">' + actions + "</div>" +
+                        '<div class="reader" id="reader-' + uid + '"></div>' +
+                    "</article>"
+                );
+            }
+
+            // ===== Загрузка текста =====
+            function fetchText(url) {
+                return fetch(url)
+                    .then(function (response) {
+                        if (!response.ok) {
+                            throw new Error("Статус " + response.status);
+                        }
+                        return response.text();
+                    });
+            }
+
+            // ===== Привязка событий =====
+            function bindCardEvents() {
+                // Кнопки "Читать"
+                listEl.querySelectorAll(".js-read").forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        var uid = btn.getAttribute("data-uid");
+                        var url = btn.getAttribute("data-url");
+                        var reader = document.getElementById("reader-" + uid);
+                        var label = btn.querySelector(".btn-label");
+                        if (!reader || !label) return;
+
+                        if (reader.classList.contains("open")) {
+                            reader.classList.remove("open");
+                            reader.innerHTML = "";
+                            label.textContent = "Читать";
+                            return;
+                        }
+
+                        reader.classList.add("open");
+                        reader.innerHTML = '<div class="reader-loading">Загрузка текста…</div>';
+                        label.textContent = "Скрыть";
+
+                        fetchText(url)
+                            .then(function (text) {
+                                reader.innerHTML =
+                                    '<pre class="reader-content">' + escapeHtml(text) + "</pre>";
+                            })
+                            .catch(function (err) {
+                                reader.innerHTML =
+                                    '<div class="reader-error">Не удалось загрузить файл: ' +
+                                    escapeHtml(err.message || "ошибка") +
+                                    "</div>";
+                            });
+                    });
+                });
+
+                // Кнопки "Скопировать"
+                listEl.querySelectorAll(".js-copy").forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        var url = btn.getAttribute("data-url");
+                        var label = btn.querySelector(".btn-label");
+                        var originalLabel = "Скопировать";
+                        if (!label) return;
+
+                        btn.disabled = true;
+                        label.textContent = "Копирование…";
+
+                        fetchText(url)
+                            .then(function (text) {
+                                if (navigator.clipboard && navigator.clipboard.writeText) {
+                                    return navigator.clipboard.writeText(text);
+                                }
+                                var ta = document.createElement("textarea");
+                                ta.value = text;
+                                ta.style.position = "fixed";
+                                ta.style.top = "-1000px";
+                                ta.style.opacity = "0";
+                                document.body.appendChild(ta);
+                                ta.focus();
+                                ta.select();
+                                try {
+                                    document.execCommand("copy");
+                                } catch (e) {
+                                    document.body.removeChild(ta);
+                                    throw new Error("Буфер обмена недоступен");
+                                }
+                                document.body.removeChild(ta);
+                            })
+                            .then(function () {
+                                btn.classList.add("btn-success");
+                                label.textContent = "Скопировано!";
+                                setTimeout(function () {
+                                    btn.classList.remove("btn-success");
+                                    label.textContent = originalLabel;
+                                    btn.disabled = false;
+                                }, 1800);
+                            })
+                            .catch(function (err) {
+                                console.error("Ошибка копирования:", err);
+                                label.textContent = "Ошибка";
+                                setTimeout(function () {
+                                    label.textContent = originalLabel;
+                                    btn.disabled = false;
+                                }, 1600);
+                            });
+                    });
+                });
+            }
+
+            // ===== Живой поиск =====
+            var searchTimer = null;
+            searchInput.addEventListener("input", function () {
+                clearTimeout(searchTimer);
+                searchTimer = setTimeout(function () {
+                    currentQuery = searchInput.value;
+                    if (allManuals.length > 0) {
+                        renderList();
+                    }
+                }, 120);
+            });
+
+            // ===== Старт =====
+            loadManuals();
+        })();
+    </script>
+</body>
+</html>
