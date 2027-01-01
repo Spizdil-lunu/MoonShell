@@ -7,16 +7,11 @@
     <meta name="description" content="I love Geoint and the moon — архив мануалов">
     <link rel="icon" type="image/png" href="assets/logo.png">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
             --glass-bg: rgba(18, 22, 40, 0.55);
             --glass-border: rgba(255, 255, 255, 0.12);
-            --glass-hover: rgba(255, 255, 255, 0.08);
             --text-primary: #eef0f6;
             --text-secondary: #a8b0c8;
             --accent: #7c8cff;
@@ -25,9 +20,7 @@
             --radius: 16px;
         }
 
-        html, body {
-            min-height: 100%;
-        }
+        html, body { min-height: 100%; }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -38,7 +31,6 @@
             position: relative;
         }
 
-        /* Фон на весь экран */
         body::before {
             content: "";
             position: fixed;
@@ -50,7 +42,6 @@
             z-index: -2;
         }
 
-        /* Тёмный полупрозрачный оверлей поверх фона */
         body::after {
             content: "";
             position: fixed;
@@ -65,7 +56,6 @@
             padding: 32px 16px 64px;
         }
 
-        /* ---------- Шапка ---------- */
         header.glass {
             display: flex;
             align-items: center;
@@ -92,10 +82,7 @@
             background: #0b0e18;
         }
 
-        .header-text {
-            flex: 1 1 240px;
-            min-width: 0;
-        }
+        .header-text { flex: 1 1 240px; min-width: 0; }
 
         .site-title {
             font-size: 1.9rem;
@@ -142,17 +129,9 @@
             transform: translateY(-1px);
         }
 
-        .header-link svg {
-            width: 18px;
-            height: 18px;
-            flex-shrink: 0;
-        }
+        .header-link svg { width: 18px; height: 18px; flex-shrink: 0; }
 
-        /* ---------- Поиск ---------- */
-        .search-wrap {
-            position: relative;
-            margin-bottom: 22px;
-        }
+        .search-wrap { position: relative; margin-bottom: 22px; }
 
         .search-input {
             width: 100%;
@@ -168,9 +147,7 @@
             transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        .search-input::placeholder {
-            color: var(--text-secondary);
-        }
+        .search-input::placeholder { color: var(--text-secondary); }
 
         .search-input:focus {
             border-color: rgba(124, 140, 255, 0.65);
@@ -188,7 +165,6 @@
             pointer-events: none;
         }
 
-        /* ---------- Список мануалов ---------- */
         .manuals-list {
             display: flex;
             flex-direction: column;
@@ -270,15 +246,15 @@
             transform: translateY(-1px);
         }
 
-        .btn:active {
-            transform: translateY(0);
+        .btn:active { transform: translateY(0); }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none;
         }
 
-        .btn svg {
-            width: 16px;
-            height: 16px;
-            flex-shrink: 0;
-        }
+        .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
 
         .btn-accent {
             background: rgba(124, 140, 255, 0.16);
@@ -296,7 +272,6 @@
             background: rgba(52, 211, 153, 0.12);
         }
 
-        /* ---------- Область чтения текста ---------- */
         .reader {
             margin-top: 14px;
             border-top: 1px solid var(--glass-border);
@@ -329,9 +304,7 @@
             padding: 14px 16px;
         }
 
-        .reader-content::-webkit-scrollbar {
-            width: 8px;
-        }
+        .reader-content::-webkit-scrollbar { width: 8px; }
 
         .reader-content::-webkit-scrollbar-thumb {
             background: rgba(124, 140, 255, 0.4);
@@ -345,11 +318,8 @@
             font-style: italic;
         }
 
-        .reader-error {
-            color: #f87171;
-        }
+        .reader-error { color: #f87171; }
 
-        /* ---------- Служебные сообщения ---------- */
         .status-box {
             text-align: center;
             padding: 36px 20px;
@@ -366,6 +336,17 @@
             border-color: rgba(248, 113, 113, 0.35);
         }
 
+        .status-box code {
+            background: rgba(0,0,0,0.35);
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-size: 0.86em;
+        }
+
+        .status-actions {
+            margin-top: 16px;
+        }
+
         .spinner {
             display: inline-block;
             width: 26px;
@@ -377,11 +358,8 @@
             margin-bottom: 12px;
         }
 
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
+        @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* ---------- Футер ---------- */
         footer {
             margin-top: 40px;
             text-align: center;
@@ -389,63 +367,24 @@
             font-size: 0.82rem;
         }
 
-        footer a {
-            color: var(--accent);
-            text-decoration: none;
-        }
+        footer a { color: var(--accent); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
 
-        footer a:hover {
-            text-decoration: underline;
-        }
-
-        /* ---------- Адаптив ---------- */
         @media (max-width: 600px) {
-            .container {
-                padding: 20px 12px 48px;
-            }
-
-            header.glass {
-                padding: 18px 16px;
-                gap: 14px;
-            }
-
-            .logo {
-                width: 54px;
-                height: 54px;
-                border-radius: 13px;
-            }
-
-            .site-title {
-                font-size: 1.5rem;
-            }
-
-            .site-subtitle {
-                font-size: 0.86rem;
-            }
-
-            .card {
-                padding: 15px 15px;
-            }
-
-            .card-title {
-                font-size: 1rem;
-            }
-
-            .btn {
-                padding: 7px 12px;
-                font-size: 0.82rem;
-            }
-
-            .header-link {
-                padding: 8px 13px;
-                font-size: 0.84rem;
-            }
+            .container { padding: 20px 12px 48px; }
+            header.glass { padding: 18px 16px; gap: 14px; }
+            .logo { width: 54px; height: 54px; border-radius: 13px; }
+            .site-title { font-size: 1.5rem; }
+            .site-subtitle { font-size: 0.86rem; }
+            .card { padding: 15px 15px; }
+            .card-title { font-size: 1rem; }
+            .btn { padding: 7px 12px; font-size: 0.82rem; }
+            .header-link { padding: 8px 13px; font-size: 0.84rem; }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- Шапка -->
         <header class="glass">
             <img src="assets/logo.png" alt="MoonShell logo" class="logo" onerror="this.style.display='none'">
             <div class="header-text">
@@ -463,12 +402,12 @@
                             <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
                             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
                         </svg>
-                        bio</a>
+                        bio
+                    </a>
                 </div>
             </div>
         </header>
 
-        <!-- Поиск -->
         <div class="search-wrap">
             <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="8"/>
@@ -477,7 +416,6 @@
             <input type="text" id="searchInput" class="search-input" placeholder="Поиск по названию мануала…" autocomplete="off" aria-label="Поиск по названию мануала">
         </div>
 
-        <!-- Список -->
         <main id="manualsList" class="manuals-list" aria-live="polite">
             <div class="status-box" id="statusBox">
                 <div class="spinner"></div>
@@ -500,7 +438,6 @@
             var MANUALS_FOLDER = "manuals";
             var API_URL = "https://api.github.com/repos/" + GITHUB_USER + "/" + GITHUB_REPO + "/contents/" + MANUALS_FOLDER;
 
-            // Расширения, для которых доступно чтение текста
             var TEXT_EXTENSIONS = ["txt", "md"];
 
             // ===== DOM =====
@@ -508,7 +445,7 @@
             var searchInput = document.getElementById("searchInput");
 
             // ===== Состояние =====
-            var allManuals = [];      // { name, title, ext, downloadUrl, isText }
+            var allManuals = [];
             var currentQuery = "";
 
             // ===== Утилиты =====
@@ -539,21 +476,41 @@
 
             // ===== Загрузка списка файлов =====
             function loadManuals() {
+                listEl.innerHTML =
+                    '<div class="status-box" id="statusBox">' +
+                        '<div class="spinner"></div>' +
+                        '<div>Загрузка списка мануалов…</div>' +
+                    "</div>";
+
                 fetch(API_URL, {
                     headers: { "Accept": "application/vnd.github+json" }
                 })
                     .then(function (response) {
                         if (!response.ok) {
-                            throw new Error("GitHub API вернул статус " + response.status);
+                            // Пытаемся прочитать тело ответа для диагностики
+                            return response.text().then(function (body) {
+                                var msg = "GitHub API вернул статус " + response.status;
+                                if (response.status === 403) {
+                                    msg += " (возможно, исчерпан лимит 60 запросов/час без токена)";
+                                } else if (response.status === 404) {
+                                    msg += " (папка не найдена — проверьте имя репозитория и папки)";
+                                }
+                                try {
+                                    var parsed = JSON.parse(body);
+                                    if (parsed && parsed.message) {
+                                        msg += ": " + parsed.message;
+                                    }
+                                } catch (e) { /* тело не JSON */ }
+                                throw new Error(msg);
+                            });
                         }
                         return response.json();
                     })
                     .then(function (data) {
                         if (!Array.isArray(data)) {
-                            throw new Error("Неожиданный формат ответа API");
+                            throw new Error("Неожиданный формат ответа API (ожидался массив)");
                         }
 
-                        // Оставляем только файлы, игнорируем папки и .gitkeep
                         var files = data.filter(function (item) {
                             if (!item || item.type !== "file") return false;
                             if (!item.name) return false;
@@ -573,7 +530,6 @@
                             };
                         });
 
-                        // Сортируем по названию (без расширения)
                         allManuals.sort(function (a, b) {
                             return a.title.localeCompare(b.title, "ru", { sensitivity: "base" });
                         });
@@ -582,13 +538,26 @@
                     })
                     .catch(function (err) {
                         console.error("Ошибка загрузки мануалов:", err);
-                        listEl.innerHTML =
-                            '<div class="status-box error">' +
-                            '<div>Не удалось загрузить список мануалов.</div>' +
-                            '<div style="margin-top:8px;font-size:0.8rem;opacity:0.8;">' +
-                            escapeHtml(err.message || "Неизвестная ошибка") +
-                            "</div></div>";
+                        showLoadError(err.message || "Неизвестная ошибка");
                     });
+            }
+
+            function showLoadError(message) {
+                listEl.innerHTML =
+                    '<div class="status-box error">' +
+                        "<div>Не удалось загрузить список мануалов.</div>" +
+                        '<div style="margin-top:8px;font-size:0.8rem;opacity:0.85;">' +
+                            escapeHtml(message) +
+                        "</div>" +
+                        '<div class="status-actions">' +
+                            '<button type="button" class="btn btn-accent" id="retryBtn">Повторить</button>' +
+                        "</div>" +
+                    "</div>";
+
+                var retry = document.getElementById("retryBtn");
+                if (retry) {
+                    retry.addEventListener("click", loadManuals);
+                }
             }
 
             // ===== Отрисовка =====
@@ -598,20 +567,4 @@
                 var filtered = allManuals.filter(function (m) {
                     if (!query) return true;
                     return m.title.toLowerCase().indexOf(query) !== -1;
-                });
-
-                if (allManuals.length === 0) {
-                    listEl.innerHTML =
-                        '<div class="status-box">В папке <code>manuals/</code> пока нет файлов.</div>';
-                    return;
                 }
-
-                if (filtered.length === 0) {
-                    listEl.innerHTML =
-                        '<div class="status-box">Ничего не найдено по запросу «' +
-                        escapeHtml(currentQuery) + "».</div>";
-                    return;
-                }
-
-                var html = "";
-                filtered.forEach
